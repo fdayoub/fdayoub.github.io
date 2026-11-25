@@ -135,3 +135,6 @@ The robot folded the last tea towel into thirds.
 The robot considered the man upstairs, who had sat with his finger over a trapdoor and not opened it, who had counted the Tuesdays it would cost him in front of his shortlisted daughter and then asked her to play.
 
 "He's tired," the robot said. "It's been a long week."
+
+-------------
+* Written with AI assistance. The author developed the concept and scenario and directed the revisions; AI helped write the text
