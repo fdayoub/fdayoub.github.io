@@ -8,7 +8,13 @@ layout: default
 # Welcome
 
 <img src="./img/ID.png" align="right" alt="drawing" width="100"/>
-Welcome to my page. I am an Associate Professor, researcher, and educator in autonomous perception, machine learning, and robotic vision at the Australian Institute for Machine Learning (AIML), Adelaide University. My research focuses on developing trustworthy perception systems for autonomous robots, enabling them to operate safely and reliably in complex, uncertain environments. I lead the [Embodied AI and Robotic Vision Group](https://ferasdayoub.com/group/) and serve as deputy director of the [French-Australian CROSSING Lab (CNRS IRL)](https://crossing.cnrs.fr/), where we advance research in human–autonomous teaming and the development of intelligent, adaptive robotic systems.
+I am an Associate Professor and Academic Lead at Adelaide University, affiliated with the Australian Institute for Machine Learning (AIML) and the School of Computer Science and Information Technology.
+
+My research focuses on reliable embodied AI and robotic perception, developing machine learning methods that enable autonomous systems to perceive, reason and act reliably in complex, changing and previously unseen environments. My interests span uncertainty estimation, failure detection, deployment monitoring, open-world navigation and foundation models for robotics.
+
+I lead the [Embodied AI and Robotic Vision Group](https://ferasdayoub.com/group/) and serve as Deputy Director of IRL CROSSING, a [French–Australian CNRS International Research Laboratory](https://crossing.cnrs.fr/).
+
+My research bridges fundamental machine learning and real-world robotic deployment.
 
 * * *
 # Academic Career
