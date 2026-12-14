@@ -1,0 +1,68 @@
+- key: lang
+  topic: Language and navigation
+  question: How can a robot find the right chair?
+  project: LangMap
+  venue: NeurIPS 2026
+  authors: Bo Miao et al.
+  image: lang.webp
+  alt: An annotated floor plan with a route to a specific armchair
+  explanation: >-
+    “Find a chair” and “find the armchair beside the balcony” require different kinds of reasoning. We study how robots connect words to places, decide where to look next and recognise when an instruction is incomplete.
+  outcome: >-
+    LangMap tests navigation from the scale of a whole scene down to a particular object. Its more than 18,000 tasks use descriptions checked by people.
+  title: 'LangMap: A Human-Verified Benchmark for Hierarchical Open-Vocabulary Goal Navigation'
+  credit: Bo Miao, Weijia Liu, Jun Luo, Lachlan Shinnick, Jian Liu, Thomas Hamilton-Smith, Yuhe Yang, Zijie Wu, Vanja Videnovic, Feras Dayoub and Anton van den Hengel
+  page: https://bo-miao.github.io/LangMap/
+  paper: https://arxiv.org/abs/2602.02220
+  code: https://github.com/bo-miao/LangMap
+  code_label: Data and code
+- key: force
+  topic: Robot manipulation
+  question: How hard should a robot press?
+  project: Beyond Implicit Force
+  venue: IROS 2026
+  authors: King Hang Wong et al.
+  alt: A robot arm pressing a soft watermelon-shaped object
+  image: force2.png
+  explanation: >-
+    A camera can show where a gripper is touching an object. It can be much harder to tell how much resistance the gripper feels. We study how robots learn about contact from demonstrations and signals from their own motors.
+  outcome: >-
+    We tested four tasks, including following a surface and stopping when the robot met resistance. Signals from the robot’s motors helped it adjust to contact without an external force sensor.
+  title: 'Beyond Implicit Force: Evaluating Explicit Force-Torque Proxies in Action Chunking with Transformers'
+  credit: King Hang Wong, Lingqiao Liu and Feras Dayoub
+  paper: https://arxiv.org/abs/2607.14578
+- key: scene
+  topic: 3D scene understanding
+  question: What changed since the last visit?
+  project: SceneEdited
+  venue: WACV 2026
+  authors: Chun-Jung Lin et al.
+  image: scene.webp
+  alt: A colour-coded 3D point cloud of a tree-lined street
+  explanation: >-
+    Streets change between visits. A robot has to decide which parts of its 3D map to keep and which to update from new camera images. We study how to detect changes and use them to maintain a map.
+  outcome: >-
+    SceneEdited adds over 23,000 simulated changes to real street scans so researchers can test how accurately a system updates an outdated map.
+  title: 'SceneEdited: A City-Scale Benchmark for 3D HD Map Updating via Image-Guided Change Detection'
+  credit: Chun-Jung Lin, Tat-Jun Chin, Sourav Garg and Feras Dayoub
+  paper: https://arxiv.org/abs/2511.15153
+  code: https://github.com/ChadLin9596/ScenePoint-ETK
+  code_label: Data and code
+- key: kite
+  topic: Reliable perception
+  question: Why did the gripper come up empty?
+  project: KITE
+  venue: ICRA 2026
+  authors: Mehdi Hosseinzadeh et al.
+  image: kiteexample.png
+  alt: Two robot arms working over a table with detected objects outlined in green
+  explanation: >-
+    A robot can complete the motion of a grasp and still leave the object behind. We study how a robot can recognise a failure, locate the moment it happened and explain what went wrong.
+  outcome: >-
+    KITE selects key moments from video and pairs them with the positions of objects in the scene. This gives a vision–language model evidence it can use to explain a failed attempt.
+  title: 'KITE: Keyframe-Indexed Tokenized Evidence for VLM-Based Robot Failure Analysis'
+  credit: Mehdi Hosseinzadeh, King Hang Wong and Feras Dayoub
+  page: https://m80hz.github.io/kite/
+  paper: https://arxiv.org/abs/2604.07034
+  code: https://github.com/m80hz/kite
+  code_label: Code

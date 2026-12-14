@@ -1,0 +1,36 @@
+- year: 2026
+  venue: arXiv
+  title: '4D-WAM: Infusing Spatiotemporal Awareness into World Action Models through Trajectory Fields'
+  url: https://arxiv.org/abs/2608.08023
+  more: https://github.com/OpenHelix-Team/4DWAM
+- year: 2025
+  venue: CVPR
+  title: '3D-LLaVA: Towards Generalist 3D LMMs with Omni Superpoint Transformer'
+  url: https://arxiv.org/abs/2501.01163
+  more: https://github.com/djiajunustc/3D-LLaVA
+- year: 2025
+  venue: ICRA
+  title: 'TANGO: Traversability-Aware Navigation with Local Metric Control for Topological Goals'
+  url: https://podgorki.github.io/TANGO/
+  more: https://github.com/podgorki/TANGO
+- year: 2025
+  venue: ICRA
+  title: Robust Scene Change Detection Using Visual Foundation Models and Cross-Attention Mechanisms
+  url: https://arxiv.org/abs/2409.16850
+  more: https://github.com/ChadLin9596/Robust-Scene-Change-Detection
+- year: 2025
+  venue: ICRA
+  title: Effective Tuning Strategies for Generalist Robot Manipulation Policies
+  url: https://arxiv.org/abs/2410.01220
+- year: 2025
+  venue: WACV
+  title: 'To Ask or Not to Ask? Detecting Absence of Information in Vision and Language Navigation'
+  url: https://openaccess.thecvf.com/content/WACV2025/papers/Abraham_To_Ask_or_Not_to_Ask_Detecting_Absence_of_Information_WACV_2025_paper.pdf
+- year: 2025
+  venue: WACV
+  title: Enhancing Embodied Object Detection with Spatial Feature Memory
+  url: https://openaccess.thecvf.com/content/WACV2025/papers/Chapman_Enhancing_Embodied_Object_Detection_with_Spatial_Feature_Memory_WACV_2025_paper.pdf
+- year: 2025
+  venue: IROS
+  title: Embodied Domain Adaptation for Object Detection
+  url: https://doi.org/10.1109/IROS60139.2025.11246195

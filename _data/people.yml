@@ -1,0 +1,98 @@
+# This is the only file you need to edit when someone joins or leaves.
+# To move someone to Alumni, change their section to alumni. Leave the record here.
+# To add someone, copy a block below. Use staff, students or alumni for section.
+# Only name and section are required. Add a role, topic or links if you wish.
+# Keep the indentation shown here. People appear in file order within each section.
+#
+# - name: Full name
+#   section: staff
+#   role: Research engineer
+#
+# - name: Full name
+#   section: students
+#   topic: Research topic
+#   links:
+#     Website: https://example.org/
+
+- name: Feras Dayoub
+  section: staff
+  role: Group lead
+  topic: Reliable perception and robot learning
+  links:
+    Website: https://ferasdayoub.com/
+
+- name: Mehdi Hosseinzadeh
+  section: staff
+  role: Research fellow
+  topic: Robot navigation and failure analysis
+  links:
+    Website: https://m80hz.github.io/
+
+- name: Bo Miao
+  section: staff
+  role: Research fellow
+  topic: Vision, language and navigation
+  links:
+    Website: https://bo-miao.github.io/
+
+- name: One il Chiang
+  section: students
+  topic: Monitoring robotic perception at run time
+
+- name: Lishan Yang
+  section: students
+  topic: Robot learning and embodied control
+  links:
+    Profile: https://researchers.adelaide.edu.au/profile/lishan.yang
+    4D-WAM: https://github.com/OpenHelix-Team/4DWAM
+
+- name: Dustin Craggs
+  section: students
+  topic: Object-based visual navigation
+  links:
+    ObjectReact: https://object-react.github.io/
+    Code: https://github.com/oravus/object-react
+
+- name: Sebastian Luke McCormack Cocks
+  section: students
+  topic: Machine learning for signal classification
+  links:
+    AIMC-Spec: https://github.com/seb-cocks/AIMC-image-classification
+
+- name: King Hang Wong
+  section: students
+  topic: Dexterous manipulation
+  links:
+    Beyond Implicit Force: https://arxiv.org/abs/2607.14578
+    KITE: https://github.com/m80hz/kite
+
+- name: Chad (Chun-Jung) Lin
+  section: students
+  topic: 3D scene understanding and change tracking
+  links:
+    Website: https://chadlin9596.github.io/
+    GitHub: https://github.com/ChadLin9596
+    SceneEdited: https://github.com/ChadLin9596/ScenePoint-ETK
+
+- name: Wenze Wang
+  section: students
+  topic: Language-guided manipulation and decision-making
+  links:
+    GitHub: https://github.com/WenzeWWZ123
+    Agentic Loop: https://wenzewwz123.github.io/Agentic-Loop/
+
+- name: Xiangyu Shi
+  section: alumni
+  role: MPhil student
+
+- name: Sourav Garg
+  section: alumni
+  role: Research fellow
+
+- name: Jiajun Deng
+  section: alumni
+  role: Research fellow
+
+- name: Savitha Sam Abraham
+  section: alumni
+  role: Research fellow

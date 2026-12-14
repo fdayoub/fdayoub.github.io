@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{ page.title | escape }} | {{ page.institution }}</title>
+<meta name="description" content="{{ page.lead | escape }}">
+<meta name="theme-color" content="#0c1c34">
+<link rel="stylesheet" href="{{ '/assets/group/group.css' | relative_url }}">
+</head>
+<body id="top">
+<a href="#main" class="skip">Skip to main content</a>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><defs>
+<symbol id="external" viewBox="0 0 24 24"><path d="M5 19 19 5 M5.5 5H19v13.5"/></symbol>
+<symbol id="plus" viewBox="0 0 24 24"><path d="M4 12h16M12 4v16"/></symbol>
+<symbol id="team" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.6"/><path d="M2 20v-1a7 5 0 0 1 14 0v1M16 5a3.4 3.4 0 0 1 0 6.4M18 15q4 .6 4 5"/></symbol>
+<symbol id="mail" viewBox="0 0 24 24"><rect x="2.5" y="4.5" width="19" height="15" rx="2"/><path d="m3.3 6 8.7 7 8.7-7"/></symbol>
+</defs></svg>
+{% capture ext %}<svg class="ext" aria-hidden="true"><use href="#external"/></svg>{% endcapture %}
+{% assign logo = '/assets/group/group-logo.webp' | relative_url %}
+<header>
+  <div class="wrap bar">
+    <div class="brand">
+      <span class="mark" aria-hidden="true">
+        <img src="{{ logo }}" width="1254" height="1254" alt="">
+      </span>
+      <a href="https://ferasdayoub.com/">Feras Dayoub</a><span aria-hidden="true" class="slash">/</span><a href="#top" aria-current="page">Research group</a>
+    </div>
+    <nav aria-label="Group navigation">
+      <a href="#research-themes">Research</a><a href="#people">People</a><a href="#publications">Publications</a><a href="#join-us" class="joinlink">Join us</a>
+    </nav>
+  </div>
+</header>
+<main id="main">
+  <section class="hero" aria-labelledby="group-name">
+    <div class="picture">
+      <img src="{{ '/assets/group/gripper.webp' | relative_url }}" fetchpriority="high" width="2048" height="1152" alt="A robot gripper holding a small yellow mug">
+    </div>
+    <div class="wrap hero-body">
+      <div class="hero-copy">
+        <p class="eyebrow">AIML <span>·</span> {{ page.institution }}</p>
+        <h1 id="group-name">Embodied AI &amp;<br><em>Robotic Vision</em></h1>
+        <p class="lead">{{ page.lead | escape }}</p>
+        <a class="teamlink" href="#people"><svg aria-hidden="true"><use href="#team"/></svg>Meet the team</a>
+      </div>
+    </div>
+  </section>
+  <section class="wrap block research" id="research-themes" aria-labelledby="research-title">
+    <div class="heading"><h2 id="research-title">Research questions</h2><a href="#publications" class="subtle">Selected publications</a></div>
+    <div class="questions">
+      {% for q in site.data.studies %}
+      <article>
+        <button type="button" class="study" aria-haspopup="dialog" aria-controls="study-{{ q.key }}" aria-label="{{ q.question | escape }} Open {{ q.project | escape }}">
+          <span class="visual {{ q.key }}"><img alt="{{ q.alt | escape }}" src="{{ '/assets/group/' | append: q.image | relative_url }}"><span class="plus"><svg aria-hidden="true"><use href="#plus"/></svg></span></span>
+          <span class="topic">{{ q.topic | escape }}</span>
+          <span class="question">{{ q.question | escape }}</span>
+        </button>
+        <p class="credit">{{ q.authors | escape }}</p>
+        <dialog id="study-{{ q.key }}" aria-labelledby="question-{{ q.key }}">
+          <div class="dialog-inner">
+            <form method="dialog"><button class="close" aria-label="Close project"><svg aria-hidden="true"><use href="#plus"/></svg></button></form>
+            <span class="topic">{{ q.topic | escape }}</span>
+            <h2 id="question-{{ q.key }}">{{ q.question | escape }}</h2>
+            <p>{{ q.explanation | escape }}</p><p>{{ q.outcome | escape }}</p>
+            <div class="cite">
+              <span class="venue">{{ q.venue }}</span>
+              <h3>{{ q.title | escape }}</h3>
+              <p>{{ q.credit | escape }}</p>
+              <div class="links">
+                <a href="{{ q.paper }}">Paper {{ ext }}</a>
+                {% if q.page %}<a href="{{ q.page }}">Project {{ ext }}</a>{% endif %}
+                {% if q.code %}<a href="{{ q.code }}">{{ q.code_label }} {{ ext }}</a>{% endif %}
+              </div>
+            </div>
+          </div>
+        </dialog>
+      </article>
+      {% endfor %}
+    </div>
+  </section>
+  <section class="people" id="people" aria-labelledby="team-title">
+    <div class="wrap block">
+      <div class="heading"><h2 id="team-title">People</h2></div>
+      <p class="subtitle">Our group is based at the {{ page.affiliation }} (AIML), {{ page.institution }}.</p>
+      {% assign sections = "staff,students,alumni" | split: "," %}
+      {% for section in sections %}
+        {% assign members = site.data.people | where: "section", section %}
+        {% if members.size > 0 %}
+          {% if section == "alumni" %}
+          <details id="alumni">
+            <summary>Alumni<svg aria-hidden="true"><use href="#plus"/></svg></summary>
+          {% else %}
+          <div class="directory" id="{{ section }}">
+            <h3>{% if section == "staff" %}Staff{% else %}Research students{% endif %}</h3>
+          {% endif %}
+            <ul class="members">
+              {% for person in members %}
+              <li>
+                <div class="identity">
+                  <strong>{{ person.name | escape }}</strong>
+                  {% if person.role %}<span>{{ person.role | escape }}</span>{% endif %}
+                </div>
+                {% if person.topic %}<span class="focus">{{ person.topic | escape }}</span>{% endif %}
+                {% if person.links.size > 0 %}
+                <span class="resources">
+                  {% for link in person.links %}
+                  <a href="{{ link[1] | escape }}" aria-label="{{ link[0] | escape }} for {{ person.name | escape }}">{{ link[0] | escape }} {{ ext }}</a>
+                  {% endfor %}
+                </span>
+                {% endif %}
+              </li>
+              {% endfor %}
+            </ul>
+          {% if section == "alumni" %}
+          </details>
+          {% else %}
+          </div>
+          {% endif %}
+        {% endif %}
+      {% endfor %}
+    </div>
+  </section>
+  <section id="publications" class="wrap block pub" aria-labelledby="pub-title">
+    <div class="heading">
+      <h2 id="pub-title">Selected publications</h2>
+      <div class="filters" role="group" aria-label="Filter publications by year" hidden>
+        <button type="button" data-filter="2026" aria-pressed="true">2026</button>
+        <button type="button" data-filter="2025" aria-pressed="false">2025</button>
+        <button type="button" data-filter="all" aria-pressed="false">All</button>
+      </div>
+    </div>
+    <ul class="papers">
+      {% for q in site.data.studies %}
+      <li data-year="{{ q.venue | split: ' ' | last }}">
+        <span class="venue">{{ q.venue }}</span>
+        <a href="{{ q.paper }}" class="papertitle">{{ q.title | escape }} {{ ext }}</a>
+        <span class="links">{% if q.page %}<a href="{{ q.page }}">Project</a>{% endif %}{% if q.code %}<a href="{{ q.code }}">{{ q.code_label }}</a>{% endif %}</span>
+      </li>
+      {% endfor %}
+      {% for r in site.data.reading %}
+      <li data-year="{{ r.year }}"><span class="venue">{{ r.venue }} {{ r.year }}</span>
+        <a href="{{ r.url }}" class="papertitle">{{ r.title | escape }} {{ ext }}</a>
+        <span class="links">{% if r.more %}<a href="{{ r.more }}">Code</a>{% endif %}</span>
+      </li>
+      {% endfor %}
+    </ul>
+    <div class="event" id="news" data-year="2026">
+      <span class="venue">RSS 2026</span><span>Feras Dayoub joined the panel on agentic robotics at the <a href="https://sites.google.com/monash.edu/reasonplanactahands-ontutorial">Reason, Plan, Act workshop {{ ext }}</a></span>
+    </div>
+  </section>
+  <section id="join-us" class="join" aria-labelledby="join-title">
+    <div class="wrap block">
+      <div class="joinleft">
+        <h2 id="join-title">Work with us</h2>
+        <p>Interested in collaborating? Tell us about the problem you’re working on and where you see a connection with our research.</p>
+        <a class="mail" href="mailto:{{ page.email }}?subject=Research%20collaboration"><svg aria-hidden="true"><use href="#mail"/></svg>{{ page.email }}</a>
+      </div>
+      <div class="phd">
+        <h3>Prospective PhD students</h3>
+        {{ content }}
+        <a href="mailto:{{ page.email }}?subject=PhD%20enquiry%20%E2%80%93%20Embodied%20AI%20and%20Robotic%20Vision">Email Feras about a PhD {{ ext }}</a>
+      </div>
+    </div>
+  </section>
+</main>
+<footer>
+  <div class="wrap foot">
+    <a class="group-logo" href="#top" aria-label="Embodied AI and Robotic Vision Research Group, Australian Institute for Machine Learning — back to top">
+      <img src="{{ logo }}" width="1254" height="1254" alt="Embodied AI &amp; Robotic Vision Research Group, Australian Institute for Machine Learning">
+    </a>
+    <div class="foot-info">
+      <strong>{{ page.institution }}</strong>
+      <span>Adelaide, Australia</span>
+      <a href="https://ferasdayoub.com/">Feras Dayoub {{ ext }}</a>
+    </div>
+    <a href="#top" class="return">Back to top <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 20V4m-7 7 7-7 7 7"/></svg></a>
+  </div>
+</footer>
+<script src="{{ '/assets/group/group.js' | relative_url }}" defer></script>
+</body>
+</html>
