@@ -1,0 +1,37 @@
+# The three research highlights, in display order.
+
+- title: "KITE"
+  venue: "ICRA 2026"
+  description: >-
+    Why did the robot miss the cup? KITE pairs video frames with object positions to help a vision–language model explain a failed grasp.
+  project: "https://m80hz.github.io/kite/"
+  paper: "https://arxiv.org/abs/2604.07034"
+  code: "https://github.com/m80hz/kite"
+  code_label: "Code"
+  image: "assets/home/kite.webp"
+  alt: "Object detections and motion during a robot grasp"
+  crop: "kite"
+
+- title: "LangMap"
+  venue: "NeurIPS 2026"
+  description: >-
+    Which chair is “the one by the balcony”? LangMap tests how robots follow instructions in more than 18,000 navigation tasks.
+  project: "https://bo-miao.github.io/LangMap/"
+  paper: "https://arxiv.org/abs/2602.02220"
+  code: "https://github.com/bo-miao/LangMap"
+  code_label: "Data and code"
+  image: "assets/home/lang.webp"
+  alt: "A route between objects on a top-down map of a home"
+  crop: "lang"
+
+- title: "SceneEdited"
+  venue: "WACV 2026"
+  description: >-
+    SceneEdited uses over 23,000 simulated changes to city streets to test how well robots can update 3D maps from camera images.
+  project: "https://github.com/ChadLin9596/ScenePoint-ETK"
+  paper: "https://arxiv.org/abs/2511.15153"
+  code: "https://github.com/ChadLin9596/ScenePoint-ETK"
+  code_label: "Data and code"
+  image: "assets/home/scene.webp"
+  alt: "A street and trees in a colour-coded 3D point cloud"
+  crop: "scene"

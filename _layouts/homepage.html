@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{{ page.title | escape }}</title>
+<meta name="description" content="{{ page.description | escape }}">
+<link rel="canonical" href="https://ferasdayoub.com/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="{{ page.title | escape }}">
+<meta property="og:description" content="{{ page.description | escape }}">
+<meta property="og:url" content="https://ferasdayoub.com/">
+<meta property="og:image" content="https://ferasdayoub.com/assets/home/robot1.webp">
+<meta property="og:image:alt" content="A two-armed robot with articulated hands in the lab at AIML">
+<meta name="theme-color" content="#fcfcfa">
+<noscript><style>.count{display:none}.caption:before{display:none}</style></noscript>
+<link rel="stylesheet" href="assets/home/home.css">
+</head>
+<body id="top">
+<a class="skip" href="#main">Skip to main content</a>
+<svg xmlns="http://www.w3.org/2000/svg" style="position:absolute;width:0;height:0;overflow:hidden" aria-hidden="true">
+<defs>
+<symbol id="out" viewBox="0 0 24 24"><path d="M5 19 19 5M5.5 5H19v13.5"/></symbol>
+<symbol id="arr" viewBox="0 0 24 24"><path d="M3 12h17m-7-7 7 7-7 7"/></symbol>
+<symbol id="mail" viewBox="0 0 24 24"><rect x="2.5" y="4.5" width="19" height="15" rx="2"/><path d="m3.3 6 8.7 7 8.7-7"/></symbol>
+<symbol id="scholar" viewBox="0 0 24 24"><path d="m2 9 10-5 10 5-10 5L2 9Zm4 2.5V17q6 4.5 12 0v-5.5M22 9v7"/></symbol>
+<symbol id="git" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M12 .7a11.6 11.6 0 0 0-3.66 22.6c.58.11.8-.25.8-.56v-2.15c-3.25.69-3.93-1.39-3.93-1.39-.53-1.33-1.29-1.69-1.29-1.69-1.05-.72.08-.71.08-.71 1.16.08 1.78 1.19 1.78 1.19 1.04 1.8 2.74 1.27 3.41.97.1-.75.4-1.26.74-1.55-2.59-.29-5.32-1.29-5.32-5.75 0-1.27.46-2.31 1.2-3.12-.12-.29-.52-1.48.11-3.08 0 0 .98-.31 3.2 1.2a11.14 11.14 0 0 1 5.79 0c2.22-1.51 3.2-1.2 3.2-1.2.63 1.6.23 2.79.11 3.08.75.81 1.2 1.85 1.2 3.12 0 4.47-2.74 5.45-5.34 5.74.42.36.8 1.07.8 2.17v3.17c0 .31.21.68.8.56A11.6 11.6 0 0 0 12 .7Z"/></symbol>
+</defs></svg>
+<header>
+  <div class="wrap masthead">
+    <a class="identity" href="#top">
+      <img src="assets/home/portrait.webp" alt="" width="56" height="56">
+      <span><strong>Feras Dayoub</strong><span class="role">{{ page.role | escape }}</span></span>
+    </a>
+    <nav aria-label="Main">
+      <a href="#research">Research</a>
+      <a href="#academic-record">Academic record</a>
+      <a href="https://ferasdayoub.com/group/">Research group <svg aria-hidden="true" class="out"><use href="#out"/></svg></a>
+      <a class="contact-link" aria-label="Contact" href="#contact"><svg aria-hidden="true" class="mail"><use href="#mail"/></svg> Contact</a>
+    </nav>
+  </div>
+</header>
+{% comment %}
+  Jekyll renders index.md first. Its opening paragraphs form the introduction.
+  Each Markdown level-two heading starts an expandable record section.
+  Keep the generated heading attributes so links to the existing IDs still work.
+{% endcomment %}
+{% assign parts = content | split: '<h2' %}
+<main id="main">
+  <section class="wrap hero" aria-labelledby="question">
+    <div class="intro">
+      <p class="kicker">Robotic vision &amp; embodied AI</p>
+      <h1 id="question">When can a robot<br><em>trust</em> what it sees?</h1>
+      {{ parts | first | strip | replace_first: '<p>', '<p class="lead">' | replace_first: '<p>', '<p class="bio">' }}
+      <div class="actions">
+        <a href="https://scholar.google.com.au/citations?user=Lzs8CuEAAAAJ&amp;hl=en" class="primary"><svg aria-hidden="true" class="scholar"><use href="#scholar"/></svg> Google Scholar <svg aria-hidden="true" class="out"><use href="#out"/></svg></a>
+        <a href="https://github.com/fdayoub"><svg aria-hidden="true" class="git"><use href="#git"/></svg> GitHub <svg aria-hidden="true" class="out"><use href="#out"/></svg></a>
+      </div>
+    </div>
+    <figure class="lab" aria-label="Lab photographs">
+      <div class="lab-images">
+        <img src="assets/home/robot1.webp" width="1480" height="833" fetchpriority="high" alt="A two-armed robot with articulated hands in the lab at AIML">
+        <img src="assets/home/robot2.webp" width="1480" height="833" hidden alt="A researcher working face to face with the robot in the AIML lab">
+      </div>
+      <figcaption>
+        <span class="count" aria-live="polite" aria-atomic="true"><b>01</b> / 02</span>
+        <span class="caption">Inside the AIML lab</span>
+        <span class="controls" hidden>
+          <button type="button" aria-label="Previous lab photo" data-step="-1"><svg aria-hidden="true" class="arr"><use href="#arr"/></svg></button>
+          <button type="button" aria-label="Next lab photo" data-step="1"><svg aria-hidden="true" class="arr"><use href="#arr"/></svg></button>
+        </span>
+      </figcaption>
+    </figure>
+  </section>
+  <section class="wrap research" id="research" aria-labelledby="research-heading">
+    <div class="section-head">
+      <h2 id="research-heading">Selected research</h2>
+      <a class="accent" href="https://scholar.google.com.au/citations?user=Lzs8CuEAAAAJ&amp;hl=en">All publications <svg aria-hidden="true" class="out"><use href="#out"/></svg></a>
+    </div>
+    <div class="papers">
+      {% for item in site.data.featured %}
+      <article>
+        <a class="feature" href="{{ item.project | escape }}">
+          <div class="art {{ item.crop | escape }}"><img src="{{ item.image | escape }}" alt="{{ item.alt | escape }}"></div>
+          <p class="venue">{{ item.venue | escape }}</p>
+          <h3>{{ item.title | escape }} <svg aria-hidden="true" class="out"><use href="#out"/></svg></h3>
+        </a>
+        <p>{{ item.description | escape }}</p>
+        <div class="paper-links">
+          <a href="{{ item.paper | escape }}" aria-label="{{ item.title | escape }} paper">Paper <svg aria-hidden="true" class="out"><use href="#out"/></svg></a>
+          {% if item.code and item.code != "" %}
+          <a href="{{ item.code | escape }}" aria-label="{{ item.title | escape }} {{ item.code_label | downcase | escape }}">{{ item.code_label | escape }} <svg aria-hidden="true" class="out"><use href="#out"/></svg></a>
+          {% endif %}
+        </div>
+      </article>
+      {% endfor %}
+    </div>
+  </section>
+  <section id="academic-record" class="wrap record" aria-labelledby="record-heading">
+    <div class="record-intro">
+      <h2 id="record-heading">Academic record</h2>
+      <p>{{ page.record_intro | escape }}</p>
+      <a class="accent" href="https://researchers.adelaide.edu.au/profile/feras.dayoub">University profile <svg aria-hidden="true" class="out"><use href="#out"/></svg></a>
+    </div>
+    <div class="details">
+      {% for part in parts offset:1 %}
+        {% assign section = part | split: '</h2>' %}
+        {% assign heading = section | first %}
+        <details{{ heading | replace_first: '>', '><summary>' }}</summary>
+          <div class="archive">{{ section | last | strip }}</div>
+        </details>
+      {% endfor %}
+    </div>
+  </section>
+</main>
+<footer id="contact">
+  <div class="wrap foot">
+    <div>
+      <h2>Contact</h2>
+      <a class="address" href="mailto:feras.dayoub@adelaide.edu.au">feras.dayoub@adelaide.edu.au <svg aria-hidden="true" class="out"><use href="#out"/></svg></a>
+      <p>Australian Institute for Machine Learning<br>Adelaide University · Adelaide, Australia</p>
+    </div>
+    <div class="foot-links">
+      <a href="https://ferasdayoub.com/group/">Research group <svg aria-hidden="true" class="out"><use href="#out"/></svg></a>
+      <a href="https://scholar.google.com.au/citations?user=Lzs8CuEAAAAJ&amp;hl=en">Google Scholar <svg aria-hidden="true" class="out"><use href="#out"/></svg></a>
+      <a href="https://github.com/fdayoub">GitHub <svg aria-hidden="true" class="out"><use href="#out"/></svg></a>
+    </div>
+    <a class="back" href="#top">Back to top <svg aria-hidden="true" class="arr"><use href="#arr"/></svg></a>
+  </div>
+</footer>
+<script>
+const photos = document.querySelectorAll('.lab-images img');
+const controls = document.querySelector('.controls');
+let current = 0;
+controls.hidden = false;
+controls.querySelectorAll('button').forEach(button => {
+  button.addEventListener('click', () => {
+    photos[current].hidden = true;
+    current = (current + Number(button.dataset.step) + photos.length) % photos.length;
+    photos[current].hidden = false;
+    document.querySelector('.count b').textContent = String(current + 1).padStart(2, '0');
+  });
+});
+function showSection() {
+  const aliases = new Map([
+    ['welcome', 'top'],
+    ['my-research-themes', 'publications'],
+    ['autonomous-robots-perception-systems-monitoring-and-failure-detection', 'robot-failure-detection-and-monitoring'],
+    ['reliable-deep-learning-for-robotics-uncertainty-handling-out-of-distribution-detection-and-open-set-recognition-in-object-detection', 'uncertainty-and-unfamiliar-objects'],
+    ['computer-vision-and-machine-learning-applications', 'field-robotics'],
+    ['place-recognition-and-semantic-mapping-in-robotics', 'robot-navigation-and-3d-scene-understanding'],
+    ['qut', 'queensland-university-of-technology']
+  ]);
+  const hash = location.hash.slice(1);
+  const target = aliases.get(hash) || hash;
+  const section = document.getElementById(target);
+  if (!section) return;
+  const details = section.closest('details');
+  if (details) details.open = true;
+  if (details || aliases.has(hash)) section.scrollIntoView();
+}
+window.addEventListener('hashchange', showSection);
+showSection();
+</script>
+</body>
+</html>
