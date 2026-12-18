@@ -1,5 +1,6 @@
 ---
 layout: homepage
+featured_position: drone-mustering-phd
 title: "Feras Dayoub | Robotic vision and embodied AI at Adelaide University"
 description: >-
   Associate Professor Feras Dayoub leads the Embodied AI and Robotic Vision Group at Adelaide University. Explore work on robot perception, failure detection and navigation.

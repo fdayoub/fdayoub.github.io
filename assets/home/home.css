@@ -30,6 +30,14 @@ nav a,.foot a,.accent,.paper-links a{gap:6px}
 nav .contact-link{gap:9px;border:1px solid #b6c1ce;border-radius:6px;padding:9px 16px}
 .contact-link:hover{border-color:var(--blue);text-decoration:none}
 .identity:hover,.feature:hover,.actions a:hover{text-decoration:none}
+.opportunity{background:#eff4f9;border-bottom:1px solid var(--line)}
+.opportunity a{display:flex;align-items:center;gap:6px 22px;padding-block:16px}
+.opportunity .venue{margin:0;white-space:nowrap}
+.opportunity strong{display:flex;align-items:center;gap:8px;font-size:16px;line-height:1.4;letter-spacing:-.02em;font-weight:590;text-wrap:balance}
+.opportunity svg{color:var(--blue)}
+.opportunity .closing{margin-left:auto;color:var(--text);font-size:14px;white-space:nowrap}
+.opportunity a:hover{text-decoration:none}
+.opportunity a:hover strong{text-decoration:underline;text-underline-offset:4px}
 .hero{display:grid;grid-template-columns:46.5% 48.5%;justify-content:space-between;align-items:center;padding-block:clamp(48px,5vw,74px) clamp(42px,4.65vw,68px)}
 .kicker,.venue{color:var(--blue);font-size:12px;font-weight:670;line-height:1.4;letter-spacing:.12em;text-transform:uppercase;display:flex;gap:13px;align-items:center}
 .kicker:before{content:"";width:31px;height:2px;background:currentColor}
@@ -111,6 +119,9 @@ nav{gap:22px}
 .art{border-radius:5px}
 }
 @media(max-width:900px){
+.opportunity a{display:grid;grid-template-columns:1fr auto}
+.opportunity strong{grid-column:1/-1;justify-content:space-between}
+.opportunity .closing{grid-area:1/2;font-size:13px}
 nav{gap:19px;font-size:13px}
 nav .contact-link{padding:8px 11px}
 .contact-link svg{display:none}
@@ -165,6 +176,10 @@ article>p{font-size:15.5px}
 .foot-links{gap:10px}
 }
 @media(max-width:485px){
+.opportunity a{column-gap:6px;padding-block:13px}
+.opportunity .venue{letter-spacing:.02em}
+.opportunity .closing{font-size:12px}
+.opportunity strong{font-size:15px}
 nav{font-size:12px;letter-spacing:-.02em}
 nav .contact-link{position:absolute;right:4.5%;top:17px;width:44px;justify-content:center;font-size:0;gap:0}
 .contact-link svg{display:block;width:21px;height:21px}

@@ -47,6 +47,18 @@
 {% endcomment %}
 {% assign parts = content | split: '<h2' %}
 <main id="main">
+  {% assign opening = site.data.positions | where: "id", page.featured_position | first %}
+  {% assign deadline = opening.deadline | date: "%s" | plus: 0 %}
+  {% assign now = site.time | date: "%s" | plus: 0 %}
+  {% if opening and deadline >= now %}
+  <div class="opportunity" data-deadline="{{ deadline }}">
+    <a class="wrap" href="{{ '/group/' | relative_url }}#{{ opening.id | escape }}">
+      <span class="venue">{{ opening.label | escape }}</span>
+      <strong>{{ opening.title | escape }} <svg aria-hidden="true" class="out"><use href="#out"/></svg></strong>
+      <span class="closing">Closes <time datetime="{{ opening.deadline | slice: 0, 10 }}">{{ opening.deadline | date: "%-d %B %Y" }}</time></span>
+    </a>
+  </div>
+  {% endif %}
   <section class="wrap hero" aria-labelledby="question">
     <div class="intro">
       <p class="kicker">Robotic vision &amp; embodied AI</p>
@@ -128,6 +140,13 @@
   </div>
 </footer>
 <script>
+// The static page may still be cached after the application deadline.
+function checkOpportunity() {
+  const notice = document.querySelector('.opportunity');
+  if (notice && Math.floor(Date.now() / 1000) > Number(notice.dataset.deadline)) notice.remove();
+}
+checkOpportunity();
+window.addEventListener('pageshow', checkOpportunity);
 const photos = document.querySelectorAll('.lab-images img');
 const controls = document.querySelector('.controls');
 let current = 0;
