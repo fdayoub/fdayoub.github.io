@@ -6,10 +6,9 @@ lead: >-
   We use computer vision and machine learning to help robots navigate unfamiliar places, handle objects and recognise when things go wrong.
 affiliation: Australian Institute for Machine Learning
 institution: Adelaide University
-email: feras.dayoub@adelaide.edu.au
-# To edit the roster, open _data/people.yml.
+# Edit the roster in _data/people.yml and openings in _data/positions.yml.
 ---
 
-If you’re considering a PhD, tell us what question you’d like to investigate, how it connects to our research and how you’d approach it.
+For other PhD topics, start by identifying a research question. Explain how it connects to our work and how you’d approach it.
 
-Please include your CV, academic transcript, research statement and an example of your work, such as a paper, thesis or project. You can also include a GitHub or portfolio link.
+Have your CV, academic transcript, research statement and a sample of your work ready. This could be a paper, thesis, project or GitHub repository.

@@ -14,7 +14,7 @@
 <symbol id="external" viewBox="0 0 24 24"><path d="M5 19 19 5 M5.5 5H19v13.5"/></symbol>
 <symbol id="plus" viewBox="0 0 24 24"><path d="M4 12h16M12 4v16"/></symbol>
 <symbol id="team" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.6"/><path d="M2 20v-1a7 5 0 0 1 14 0v1M16 5a3.4 3.4 0 0 1 0 6.4M18 15q4 .6 4 5"/></symbol>
-<symbol id="mail" viewBox="0 0 24 24"><rect x="2.5" y="4.5" width="19" height="15" rx="2"/><path d="m3.3 6 8.7 7 8.7-7"/></symbol>
+<symbol id="down" viewBox="0 0 24 24"><path d="M12 4v16m-7-7 7 7 7-7"/></symbol>
 </defs></svg>
 {% capture ext %}<svg class="ext" aria-hidden="true"><use href="#external"/></svg>{% endcapture %}
 {% assign logo = '/assets/group/group-logo.webp' | relative_url %}
@@ -45,6 +45,24 @@
       </div>
     </div>
   </section>
+  {% assign now = site.time | date: "%s" | plus: 0 %}
+  {% assign recruiting = false %}
+  {% for position in site.data.positions %}
+    {% assign deadline = position.deadline | date: "%s" | plus: 0 %}
+    {% if deadline >= now %}
+    {% assign recruiting = true %}
+    <aside class="announcement" data-deadline="{{ deadline }}" aria-label="{{ position.label | escape }}">
+      <a class="wrap notice" href="#{{ position.id }}">
+        <span>
+          <span class="venue">{{ position.label | escape }}</span>
+          <strong>{{ position.title | escape }}</strong>
+          <span class="notice-info">Open to {{ position.eligibility | downcase | escape }}. Expressions of interest close <time datetime="{{ position.deadline | slice: 0, 10 }}">{{ position.deadline | date: "%-d %B %Y" }}</time>.</span>
+        </span>
+        <span class="notice-link">View opportunity <svg aria-hidden="true"><use href="#down"/></svg></span>
+      </a>
+    </aside>
+    {% endif %}
+  {% endfor %}
   <section class="wrap block research" id="research-themes" aria-labelledby="research-title">
     <div class="heading"><h2 id="research-title">Research questions</h2><a href="#publications" class="subtle">Selected publications</a></div>
     <div class="questions">
@@ -148,20 +166,59 @@
       <span class="venue">RSS 2026</span><span>Feras Dayoub joined the panel on agentic robotics at the <a href="https://sites.google.com/monash.edu/reasonplanactahands-ontutorial">Reason, Plan, Act workshop {{ ext }}</a></span>
     </div>
   </section>
-  <section id="join-us" class="join" aria-labelledby="join-title">
+  <div id="join-us">
+  {% if site.data.positions.size > 0 %}
+  <section class="positions" id="open-positions" aria-labelledby="positions-title">
+    <div class="wrap block">
+      <h2 id="positions-title">{% if recruiting %}Open positions{% else %}Past opportunities{% endif %}</h2>
+      {% for position in site.data.positions %}
+      {% assign deadline = position.deadline | date: "%s" | plus: 0 %}
+      <article class="position" id="{{ position.id }}" aria-labelledby="{{ position.id }}-title" data-deadline="{{ deadline }}">
+        <div class="project">
+          <span class="venue">{{ position.label | escape }}</span>
+          <h3 id="{{ position.id }}-title">{{ position.title | escape }}</h3>
+          <p class="prompt">{{ position.question | escape }}</p>
+          <p>{{ position.description | escape }}</p>
+          <p>{{ position.team | escape }}</p>
+          {% if deadline >= now %}<p class="candidate">{{ position.candidate | escape }}</p>{% endif %}
+        </div>
+        <div>
+          <p class="closed"{% if deadline >= now %} hidden{% endif %}>Expressions of interest closed on {{ position.deadline | date: "%-d %B %Y" }}.</p>
+          {% if deadline >= now %}
+          <div class="application">
+            <dl>
+              {% for detail in position.details %}
+              <div><dt>{{ detail[0] | escape }}</dt><dd>{{ detail[1] | escape }}</dd></div>
+              {% endfor %}
+              <div><dt>Eligibility</dt><dd>{{ position.eligibility | escape }}</dd></div>
+              <div><dt>EOI deadline</dt><dd><time datetime="{{ position.deadline | slice: 0, 10 }}">{{ position.deadline | date: "%-d %B %Y" }}</time></dd></div>
+            </dl>
+            <a class="apply" href="{{ position.form | escape }}">Submit an expression of interest {{ ext }}</a>
+            <p>{{ position.instructions | escape }}</p>
+            {% if position.selection %}<p>{{ position.selection | escape }}</p>{% endif %}
+          </div>
+          {% endif %}
+        </div>
+      </article>
+      {% endfor %}
+    </div>
+  </section>
+  {% endif %}
+  <section class="join" aria-labelledby="join-title">
     <div class="wrap block">
       <div class="joinleft">
         <h2 id="join-title">Work with us</h2>
         <p>Interested in collaborating? Tell us about the problem you’re working on and where you see a connection with our research.</p>
-        <a class="mail" href="mailto:{{ page.email }}?subject=Research%20collaboration"><svg aria-hidden="true"><use href="#mail"/></svg>{{ page.email }}</a>
+        <a href="https://researchers.adelaide.edu.au/profile/feras.dayoub">Feras Dayoub’s university profile {{ ext }}</a>
       </div>
       <div class="phd">
-        <h3>Prospective PhD students</h3>
+        <h3>Other PhD enquiries</h3>
         {{ content }}
-        <a href="mailto:{{ page.email }}?subject=PhD%20enquiry%20%E2%80%93%20Embodied%20AI%20and%20Robotic%20Vision">Email Feras about a PhD {{ ext }}</a>
+        <a href="https://adelaide.edu.au/research/research-degrees/research-projects/">Explore Adelaide University research projects {{ ext }}</a>
       </div>
     </div>
   </section>
+  </div>
 </main>
 <footer>
   <div class="wrap foot">

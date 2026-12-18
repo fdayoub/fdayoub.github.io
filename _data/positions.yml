@@ -1,0 +1,32 @@
+# Copy an entry for a new opening. Keep each id unique for shared links.
+# Use the local closing time with its UTC offset. The project stays available
+# after the deadline, but the announcement and application link disappear.
+- id: drone-mustering-phd
+  label: Funded PhD · 2027
+  title: AI and robotics for low-stress cattle mustering with drones
+  question: How can a drone tell when to guide a herd forward and when to give it more space?
+  description: >-
+    We study how drones can use computer vision to recognise changes in herd
+    behaviour and adjust their flight. Our goal is to help farmers move cattle
+    efficiently while minimising stress on the animals.
+  team: >-
+    Feras Dayoub leads this Australian Research Council Linkage Project with
+    Lingqiao Liu and Stefan Podgorski, in close collaboration with industry.
+  candidate: >-
+    We’re looking for a PhD student with a strong background in machine learning,
+    computer vision, robotics or a related field and an interest in testing AI
+    systems on farms.
+  eligibility: Domestic and international applicants
+  details:
+    Location: AIML, Adelaide University, Australia
+    Study mode: Full-time PhD
+    Scholarship: 3.5 years with an annual stipend and tuition fee coverage
+    Start date: Before September 2027
+  deadline: "2027-02-12T23:59:59+10:30"
+  form: https://app.smartsheet.com/b/form/01a2876862167c73a04a0b277fc15c62
+  instructions: >-
+    We only accept expressions of interest through this form. We won’t consider
+    applications sent by email or LinkedIn.
+  selection: >-
+    We’ll interview shortlisted candidates and invite the selected candidate
+    to apply formally through Adelaide University.

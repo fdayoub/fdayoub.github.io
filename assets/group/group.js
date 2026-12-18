@@ -17,3 +17,21 @@ filters.hidden = false;
 filterYear(filters.querySelector('[aria-pressed="true"]').dataset.filter);
 const alumni = document.getElementById('alumni');
 if (alumni && location.hash === '#alumni') alumni.open = true;
+
+// GitHub Pages can keep serving the same build past an opening’s deadline.
+function refreshOpenings() {
+  const now = Math.floor(Date.now() / 1000);
+  document.querySelectorAll('.announcement').forEach(notice => {
+    if (now > Number(notice.dataset.deadline)) notice.remove();
+  });
+  document.querySelectorAll('.position').forEach(position => {
+    if (now <= Number(position.dataset.deadline)) return;
+    position.querySelector('.candidate')?.remove();
+    position.querySelector('.application')?.remove();
+    position.querySelector('.closed').hidden = false;
+  });
+  const title = document.getElementById('positions-title');
+  if (title && !document.querySelector('.application')) title.textContent = 'Past opportunities';
+}
+refreshOpenings();
+window.addEventListener('pageshow', refreshOpenings);
